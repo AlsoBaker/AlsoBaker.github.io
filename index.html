@@ -277,22 +277,6 @@
           </header>
           <div class="track">
             <article class="panel">
-              <div class="panel-visual is-shot">
-                <img src="/media/filingsqa/two-roles.webp" alt="The same question asked as two roles: the public role gets I don't know, the compliance role gets a cited answer" width="1600" height="1600" decoding="async" />
-              </div>
-              <div class="panel-body">
-                <p class="stack">Python, LangGraph, Gemini, BigQuery, Postgres + pgvector, FastAPI, Docker</p>
-                <h3>FilingsQA</h3>
-                <p class="metric">115 of 117 question runs correct, against 64 of 117 for a vector-search-only baseline</p>
-                <p>A question-answering system over the 10-K annual filings of 12 large US companies, built so that every answer can be checked.</p>
-                <div class="links">
-                  <button class="magnet" type="button" data-sheet="filingsqa-sheet" aria-haspopup="dialog">How it works, results and limits</button>
-                  <a class="magnet" href="https://github.com/AlsoBaker/filingsqa-rag" target="_blank" rel="noopener">View code on GitHub</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="panel">
               <div class="panel-visual">
                 <canvas class="demo-fire" width="640" height="420" role="img" aria-label="Animated grid of agents routing around spreading fire"></canvas>
                 <span class="visual-note">A small live replay of the idea, running in your browser</span>
@@ -336,6 +320,30 @@
                 <h3>AI Content Publishing Pipeline</h3>
                 <p class="metric">About 60 minutes of publishing work per video, down to under 3</p>
                 <p>Drop a video in a Google Drive folder and it publishes itself. An n8n workflow on AWS EC2 detects the file, has an LLM write the title and description, posts it to YouTube and emails a notification. Used across more than 20 videos, with Instagram and Facebook in progress.</p>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-visual is-qa">
+                <div class="demo-filings" role="img" aria-label="Replay of three FilingsQA answers: a question is asked, the sources used are marked, and the answer arrives with its citations">
+                  <p class="fq-q"></p>
+                  <p class="fq-src"><span data-src="sql">SQL over reported figures</span><span data-src="text">Vector search over filing text</span></p>
+                  <p class="fq-a"></p>
+                  <dl class="fq-score">
+                    <div class="is-agent"><dt>Agent</dt><dd><b>115</b> of 117 runs correct</dd><i><em style="--v: 0.983"></em></i></div>
+                    <div><dt>Vector search only</dt><dd><b>64</b> of 117</dd><i><em style="--v: 0.547"></em></i></div>
+                  </dl>
+                </div>
+              </div>
+              <div class="panel-body">
+                <p class="stack">Python, LangGraph, Gemini, BigQuery, Postgres + pgvector, FastAPI, Docker</p>
+                <h3>FilingsQA</h3>
+                <p class="metric">115 of 117 question runs correct, against 64 of 117 for a vector-search-only baseline</p>
+                <p>A question-answering system over the 10-K annual filings of 12 large US companies, built so that every answer can be checked.</p>
+                <div class="links">
+                  <button class="magnet" type="button" data-sheet="filingsqa-sheet" aria-haspopup="dialog">How it works, results and limits</button>
+                  <a class="magnet" href="https://github.com/AlsoBaker/filingsqa-rag" target="_blank" rel="noopener">View code on GitHub</a>
+                </div>
               </div>
             </article>
 

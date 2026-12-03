@@ -10,6 +10,7 @@ import { createStage } from './scene/stage.js';
 import { initFire } from './demos/fire.js';
 import { initXray } from './demos/xray.js';
 import { initRedis } from './demos/redis.js';
+import { initFilings } from './demos/filings.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -343,6 +344,7 @@ if (finePointer) {
 const demos = new Map([
   [$('.demo-fire'), initFire($('.demo-fire'))],
   [$('.demo-xray'), initXray($('.demo-xray'))],
+  [$('.demo-filings'), initFilings($('.demo-filings'))],
   [$('.demo-redis'), initRedis($('.demo-redis'))],
 ]);
 const video = $('.demo-video');
