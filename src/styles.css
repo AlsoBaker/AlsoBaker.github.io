@@ -310,11 +310,10 @@ main { position: relative; z-index: 3; }
 }
 :root[data-theme='night'] .portrait-arch { background: linear-gradient(180deg, #2447d6 0%, #6e94ff 100%); }
 .portrait img {
-  /* wide enough that both shoulders run past the arch's edges, where they are clipped */
-  position: absolute; left: -15.5%; bottom: 0;
-  width: 127%; max-width: none; height: auto;
+  position: absolute; left: -6%; bottom: 0;
+  width: 112%; max-width: none; height: auto;
   border-radius: 0 0 1.25rem 1.25rem;
-  clip-path: inset(-20% 9.06% 0 12.2% round 0 0 1.25rem 1.25rem);
+  clip-path: inset(-20% 5.4% 0 5.4% round 0 0 1.25rem 1.25rem);
 }
 .facts { display: grid; gap: 1.6rem; }
 .facts div + div { border-top: 1px solid var(--line); padding-top: 1.4rem; }
