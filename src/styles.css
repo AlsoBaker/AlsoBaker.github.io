@@ -305,7 +305,7 @@ main { position: relative; z-index: 3; }
 .portrait-arch {
   position: absolute; inset: 31% 0 0 0;
   border-radius: 999px 999px 1.25rem 1.25rem;
-  background: linear-gradient(180deg, #ffd6e4 0%, #f6a0c0 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #d6e3ff 100%);
   transition: background 0.6s ease;
 }
 :root[data-theme='night'] .portrait-arch { background: linear-gradient(180deg, #2447d6 0%, #6e94ff 100%); }
