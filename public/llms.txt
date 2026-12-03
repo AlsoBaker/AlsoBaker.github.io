@@ -15,8 +15,9 @@
 
 ## Projects
 
+- [FilingsQA](https://github.com/AlsoBaker/filingsqa-rag): Python, LangGraph, Gemini, BigQuery, Postgres + pgvector, FastAPI, Docker. A question-answering system over the 10-K annual filings of 12 large US companies, built so that every answer can be checked. Answered 115 of 117 held-out question runs correctly, against 64 of 117 for a vector-search-only baseline (39 questions, each run 3 times). Numbers come from SQL over XBRL-reported figures, text from vector search, and code removes any citation that does not point to something retrieved in that run. Limits: the question set is small, access levels are simulated, and it runs locally in Docker and is not deployed.
 - [AI Firefighter Rescue Simulation](https://firefighter-sim.vercel.app): Python, Pygame, NumPy. Eight agents replan with D* Lite as fire spreads through a 3-floor, 1,200-cell building. Scored 1,286 of 2,000, 40% above a standard baseline of 921, across four self-built pathfinders (A*, BFS, Dijkstra, D* Lite).
-- [Chest X-Ray Pneumonia Detection](https://chest-xray-pneumonia-detection-bice.vercel.app/): TensorFlow, Flask, React, Docker. Fine-tuned EfficientNetB4 with 93.6% accuracy and 0.983 ROC-AUC on 5,863 X-rays, with Grad-CAM heatmaps. [Code](https://github.com/AlsoBaker/chest-xray-pneumonia-detection).
+- [Chest X-Ray Pneumonia Detection](https://chest-xray-pneumonia-detection-bice.vercel.app/): TensorFlow, Flask, React, Docker. Fine-tuned EfficientNetB4 with 93.6% accuracy and 0.983 ROC-AUC on 5,863 X-rays, with Grad-CAM heatmaps. [Code](https://github.com/AlsoBaker/chest-xray-pneumonia).
 - AI Content Publishing Pipeline: n8n, AWS EC2, LLM APIs. Cut publishing a video from about 60 minutes to under 3, across more than 20 videos. Detects new files in a Google Drive folder, writes the title and description with an LLM, posts to YouTube and emails a notification.
 - [Redis-Compatible Key-Value Server](https://github.com/AlsoBaker/redis-server-c): C, Linux, epoll, pthreads. About 50,000 GET and SET operations a second on one core, zero dependencies, 1,065 automated checks under ThreadSanitizer and AddressSanitizer.
 
@@ -30,8 +31,8 @@
 
 - Languages: Python, TypeScript, JavaScript, PHP, SQL, C, C++, HTML, CSS
 - Mobile and frontend: React Native, Expo, React, Vue 3, Tailwind CSS
-- Backend and systems: Laravel, Bagisto, Flask, REST APIs, MySQL, Linux, epoll, POSIX threads
-- ML and robotics: TensorFlow, Keras, scikit-learn, OpenCV, NumPy, Grad-CAM, LLM APIs, ROS 2
+- Backend and systems: Laravel, Bagisto, Flask, FastAPI, REST APIs, MySQL, PostgreSQL, pgvector, BigQuery, Linux, epoll, POSIX threads
+- ML and robotics: TensorFlow, Keras, scikit-learn, OpenCV, NumPy, Grad-CAM, LLM APIs, LangGraph, RAG, ROS 2
 - Tools and deployment: Git, GitHub Actions, Docker, AWS EC2, Vercel, Hugging Face Spaces, n8n
 
 ## Contact

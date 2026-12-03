@@ -371,6 +371,17 @@ videoToggle.addEventListener('click', () => {
   videoToggle.remove();
 });
 
+/* ---------- project write-ups ----------
+   A card's button opens the full write-up over the page. The page behind
+   stops scrolling until it is closed. */
+$$('[data-sheet]').forEach((btn) => {
+  const sheet = document.getElementById(btn.dataset.sheet);
+  btn.addEventListener('click', () => { sheet.showModal(); sheet.scrollTop = 0; lenis.stop(); });
+  sheet.addEventListener('close', () => lenis.start());
+  sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
+  $('.sheet-close', sheet).addEventListener('click', () => sheet.close());
+});
+
 /* ---------- email link ----------
    A mailto: link does nothing on a computer with no mail app set up, which is
    common on Windows and Linux. There the click opens a Gmail draft in a new

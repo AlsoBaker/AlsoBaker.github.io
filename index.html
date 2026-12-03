@@ -46,7 +46,7 @@
           "isPartOf": { "@id": "https://alsobaker.github.io/#website" },
           "inLanguage": "en",
           "dateCreated": "2026-11-15",
-          "dateModified": "2026-11-17",
+          "dateModified": "2026-12-03",
           "primaryImageOfPage": "https://alsobaker.github.io/media/og.jpg",
           "mainEntity": { "@id": "https://alsobaker.github.io/#person" }
         },
@@ -63,7 +63,7 @@
           "affiliation": { "@type": "CollegeOrUniversity", "name": "SASTRA Deemed University" },
           "knowsAbout": [
             "Mobile app development", "React Native", "Expo", "AI automation", "n8n", "LLM APIs",
-            "TypeScript", "Python", "Laravel", "Vue 3", "Flask", "TensorFlow", "C", "Docker", "GitHub Actions", "AWS EC2"
+            "TypeScript", "Python", "Laravel", "Vue 3", "Flask", "FastAPI", "LangGraph", "Retrieval-augmented generation", "TensorFlow", "C", "Docker", "GitHub Actions", "AWS EC2"
           ],
           "sameAs": [
             "https://github.com/AlsoBaker",
@@ -277,6 +277,22 @@
           </header>
           <div class="track">
             <article class="panel">
+              <div class="panel-visual is-shot">
+                <img src="/media/filingsqa/two-roles.webp" alt="The same question asked as two roles: the public role gets I don't know, the compliance role gets a cited answer" width="1600" height="1600" decoding="async" />
+              </div>
+              <div class="panel-body">
+                <p class="stack">Python, LangGraph, Gemini, BigQuery, Postgres + pgvector, FastAPI, Docker</p>
+                <h3>FilingsQA</h3>
+                <p class="metric">115 of 117 question runs correct, against 64 of 117 for a vector-search-only baseline</p>
+                <p>A question-answering system over the 10-K annual filings of 12 large US companies, built so that every answer can be checked.</p>
+                <div class="links">
+                  <button class="magnet" type="button" data-sheet="filingsqa-sheet" aria-haspopup="dialog">How it works, results and limits</button>
+                  <a class="magnet" href="https://github.com/AlsoBaker/filingsqa-rag" target="_blank" rel="noopener">View code on GitHub</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel">
               <div class="panel-visual">
                 <canvas class="demo-fire" width="640" height="420" role="img" aria-label="Animated grid of agents routing around spreading fire"></canvas>
                 <span class="visual-note">A small live replay of the idea, running in your browser</span>
@@ -305,7 +321,7 @@
                 <p>A fine-tuned EfficientNetB4 model, with Grad-CAM heatmaps that highlight the area behind each prediction. The public app has a slider comparing each X-ray to its heatmap, with a React interface on Vercel and a Flask API on Hugging Face Spaces that loads the model on first request.</p>
                 <div class="links">
                   <a class="magnet" href="https://chest-xray-pneumonia-detection-bice.vercel.app/" target="_blank" rel="noopener">Open the live app</a>
-                  <a class="magnet" href="https://github.com/AlsoBaker/chest-xray-pneumonia-detection" target="_blank" rel="noopener">View code on GitHub</a>
+                  <a class="magnet" href="https://github.com/AlsoBaker/chest-xray-pneumonia" target="_blank" rel="noopener">View code on GitHub</a>
                 </div>
               </div>
             </article>
@@ -367,14 +383,14 @@
       <section class="skills" id="skills" data-stop="8">
         <div class="marquee" aria-hidden="true">
           <div class="marquee-row" data-dir="-1">C  C++  Python  TypeScript  Laravel  Flask  React Native  Vue  TensorFlow  ROS 2  Docker  epoll  </div>
-          <div class="marquee-row is-pale" data-dir="1">GitHub Actions  AWS EC2  OpenCV  MySQL  Expo  Tailwind  n8n  Keras  pthreads  Vercel  </div>
+          <div class="marquee-row is-pale" data-dir="1">GitHub Actions  AWS EC2  LangGraph  FastAPI  BigQuery  pgvector  OpenCV  MySQL  Expo  n8n  Keras  Vercel  </div>
         </div>
         <div class="skills-grid pane">
           <h2 class="sr-only">Skills</h2>
           <div><h3>Languages</h3><p>Python, TypeScript, JavaScript, PHP, SQL, C, C++, HTML, CSS</p></div>
-          <div><h3>Backend and systems</h3><p>Laravel, Bagisto, Flask, REST APIs, MySQL, Linux, epoll, POSIX threads, TCP sockets</p></div>
+          <div><h3>Backend and systems</h3><p>Laravel, Bagisto, Flask, FastAPI, REST APIs, MySQL, PostgreSQL, pgvector, BigQuery, Linux, epoll, POSIX threads, TCP sockets</p></div>
           <div><h3>Mobile and frontend</h3><p>React Native, Expo, React, Vue 3, Tailwind CSS</p></div>
-          <div><h3>ML and robotics</h3><p>TensorFlow, Keras, scikit-learn, OpenCV, NumPy, Grad-CAM, LLM APIs, ROS 2</p></div>
+          <div><h3>ML and robotics</h3><p>TensorFlow, Keras, scikit-learn, OpenCV, NumPy, Grad-CAM, LLM APIs, LangGraph, RAG, ROS 2</p></div>
           <div><h3>Tools and deployment</h3><p>Git, GitHub Actions, Docker, AWS EC2, Vercel, Hugging Face Spaces, n8n, ThreadSanitizer, AddressSanitizer</p></div>
           <div><h3>Foundations</h3><p>Data structures, algorithms, OOP, path planning, transfer learning, concurrency, CI/CD, networking</p></div>
         </div>
@@ -439,6 +455,67 @@
         </footer>
       </section>
     </main>
+
+    <dialog class="sheet" id="filingsqa-sheet" aria-labelledby="filingsqa-title" data-lenis-prevent>
+      <div class="sheet-in">
+        <button class="sheet-close" type="button">Close</button>
+        <p class="stack">Python, LangGraph, Gemini, BigQuery, Postgres + pgvector, FastAPI, Docker</p>
+        <h2 class="display" id="filingsqa-title">FilingsQA</h2>
+        <p class="sheet-lead">A question-answering system over the 10-K annual filings of 12 large US companies. The design goal was that every answer can be checked.</p>
+
+        <h3>How it works</h3>
+        <ul class="sheet-list">
+          <li>Numbers come from SQL over XBRL-reported figures in BigQuery, not from the model's memory.</li>
+          <li>Text comes from vector search over the filings, in Postgres with pgvector.</li>
+          <li>A LangGraph agent running Gemini decides which source to use, and can search again with a company and year filter, up to 6 model calls.</li>
+          <li>After the model answers, code checks every citation. A citation that doesn't point to something retrieved in that run is removed, and if none are left the answer becomes "I don't know".</li>
+          <li>A role in a signed token decides which filing sections a user can search. The filter is applied inside the vector-search database query, so the wording of a question can't get around it.</li>
+          <li>It is served through a FastAPI service running in Docker.</li>
+        </ul>
+
+        <h3>Results</h3>
+        <p>I wrote 39 held-out questions and ran each one 3 times, which gives 117 runs per system. The agent got 115 of 117 correct. A vector-search-only baseline got 64 of 117.</p>
+        <div class="sheet-table">
+          <table>
+            <caption>Correct answers in each of the three runs</caption>
+            <thead>
+              <tr><th scope="col">Question type</th><th scope="col">Agent</th><th scope="col">Baseline</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Numbers</th><td>14, 14, 14</td><td>7, 6, 6</td></tr>
+              <tr><th scope="row">Text</th><td>13, 13, 13</td><td>9, 9, 9</td></tr>
+              <tr><th scope="row">Both</th><td>10, 12, 12</td><td>6, 6, 6</td></tr>
+              <tr><th scope="row">All 39 questions</th><td>37, 39, 39</td><td>22, 21, 21</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The text gap exists even though both systems use the same vector store. The baseline gets one unfiltered search and five passages, and on four text questions the answer wasn't in them.</p>
+        <p>The agent costs about $0.0023 per question against $0.0011 for the baseline, and takes a median 6.1 s against 2.8 s.</p>
+
+        <h3>Limits</h3>
+        <ul class="sheet-list">
+          <li>The question set is small.</li>
+          <li>Access levels are simulated, since 10-K filings are public.</li>
+          <li>The API and Postgres run locally in Docker. BigQuery and Gemini are called as managed services. It is not deployed.</li>
+          <li>I fixed one scoring rule after seeing held-out answers. It moved both systems by one: the agent from 36, 38, 38 to 37, 39, 39, and the baseline from 21, 20, 20 to 22, 21, 21.</li>
+          <li>The citation check fired 0 times in the 117 runs, so the evaluation doesn't show it catching anything.</li>
+        </ul>
+
+        <h3>Screenshots</h3>
+        <div class="shots">
+          <figure><a href="/media/filingsqa/api.webp" target="_blank" rel="noopener"><img src="/media/filingsqa/api.webp" alt="The API documentation page with a health endpoint and an ask endpoint" width="1600" height="1600" loading="lazy" decoding="async" /></a><figcaption>The API</figcaption></figure>
+          <figure><a href="/media/filingsqa/sign-in.webp" target="_blank" rel="noopener"><img src="/media/filingsqa/sign-in.webp" alt="The authorization box that takes a bearer token" width="1600" height="1600" loading="lazy" decoding="async" /></a><figcaption>The sign-in step</figcaption></figure>
+          <figure><a href="/media/filingsqa/numbers.webp" target="_blank" rel="noopener"><img src="/media/filingsqa/numbers.webp" alt="A revenue question answered with a figure and a citation to a SQL result" width="1600" height="1600" loading="lazy" decoding="async" /></a><figcaption>A numbers question</figcaption></figure>
+          <figure><a href="/media/filingsqa/both-stores.webp" target="_blank" rel="noopener"><img src="/media/filingsqa/both-stores.webp" alt="A question answered with one citation to a SQL result and one to filing text" width="1600" height="1600" loading="lazy" decoding="async" /></a><figcaption>A question that needs both stores</figcaption></figure>
+          <figure><a href="/media/filingsqa/declines.webp" target="_blank" rel="noopener"><img src="/media/filingsqa/declines.webp" alt="A question about a company outside the 12 covered, answered with I don't know" width="1600" height="1600" loading="lazy" decoding="async" /></a><figcaption>A question it correctly refuses</figcaption></figure>
+          <figure><a href="/media/filingsqa/two-roles.webp" target="_blank" rel="noopener"><img src="/media/filingsqa/two-roles.webp" alt="One question asked as the public role and as the compliance role, with different results" width="1600" height="1600" loading="lazy" decoding="async" /></a><figcaption>The same question asked as two different roles</figcaption></figure>
+        </div>
+
+        <div class="links">
+          <a href="https://github.com/AlsoBaker/filingsqa-rag" target="_blank" rel="noopener">View code on GitHub</a>
+        </div>
+      </div>
+    </dialog>
 
     <div class="cursor" aria-hidden="true"></div>
     <script type="module" src="/src/main.js"></script>
