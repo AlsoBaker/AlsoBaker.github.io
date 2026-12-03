@@ -304,7 +304,7 @@ gsap.ticker.add((time, delta) => {
     if (next !== theme) {
       theme = next;
       root.dataset.theme = theme;
-      themeMeta.setAttribute('content', theme === 'night' ? '#070B24' : '#F2F5FB');
+      themeMeta.setAttribute('content', theme === 'night' ? '#070B24' : '#1638C0');
     }
   }
 });

@@ -1,18 +1,20 @@
 /* ---------- tokens ---------- */
 :root {
-  --paper: #f2f5fb;
-  --ink: #0c1236;
-  --soft: #3b4675;
-  --accent: #2447d6;
-  --line: rgb(12 18 54 / 0.16);
-  --bd: #2447d6;
-  --glass: rgb(242 245 251 / 0.72);
-  --sky-top: #bcd0f5;
-  --sky-hor: #f2f5fb;
-  /* filled buttons and highlighted figures; these change colour after dark */
-  --cta: var(--ink);
-  --cta-ink: var(--paper);
-  --hi: var(--ink);
+  /* By day the page is a strong blue sky: text that sits on the sky is white,
+     and cards are white with dark text (see "surfaces" below). */
+  --paper: #ffffff;
+  --ink: #ffffff;
+  --soft: #dbe7ff;
+  --accent: #ffd84d;
+  --line: rgb(255 255 255 / 0.34);
+  --bd: #ffffff;
+  --glass: rgb(255 255 255 / 0.9);
+  --sky-top: #1638c0;
+  --sky-hor: #4f8bf0;
+  /* filled buttons and highlighted figures; sun yellow by day, mint and lime after dark */
+  --cta: #ffd84d;
+  --cta-ink: #0c1236;
+  --hi: #ffd84d;
 
   --display: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', sans-serif;
   --body: 'Sofia Sans Variable', system-ui, sans-serif;
@@ -33,6 +35,30 @@
   --cta: #aaeec4;
   --cta-ink: #06122b;
   --hi: #e6f27a;
+}
+
+/* Surfaces: anything with its own light background by day carries dark text. */
+:root:not([data-theme='night']) :is(.pane, .panel-body, .nav-left, .nav nav, .nav-toggle, .btn-line, .sheet) {
+  --ink: #0c1236;
+  --soft: #3b4675;
+  --accent: #1f47d6;
+  --line: rgb(12 18 54 / 0.16);
+  --cta: #0c1236;
+  --cta-ink: #ffffff;
+  --hi: #1f47d6;
+  color: var(--ink);
+}
+@media (max-width: 900px) {
+  :root:not([data-theme='night']) :is(.hero-status, .statement) {
+    --ink: #0c1236;
+    --soft: #3b4675;
+    --accent: #1f47d6;
+    --line: rgb(12 18 54 / 0.16);
+    --cta: #0c1236;
+    --cta-ink: #ffffff;
+    --hi: #1f47d6;
+  }
+  :root:not([data-theme='night']) .statement { color: var(--ink); }
 }
 
 /* ---------- base ---------- */
@@ -62,7 +88,7 @@ a { color: inherit; }
 img, video, canvas { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
-::selection { background: var(--accent); color: var(--paper); }
+::selection { background: var(--accent); color: var(--cta-ink); }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
@@ -70,7 +96,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .skip {
   position: fixed; top: 0.75rem; left: 0.75rem; z-index: 300;
-  padding: 0.6rem 1rem; background: var(--ink); color: var(--paper);
+  padding: 0.6rem 1rem; background: #0c1236; color: #ffffff;
   border-radius: 999px; transform: translateY(-200%);
 }
 .skip:focus { transform: none; }
@@ -160,9 +186,9 @@ main { position: relative; z-index: 3; }
   position: fixed; inset: 0; z-index: 200;
   display: flex; flex-direction: column; justify-content: space-between;
   padding: var(--gutter);
-  background: #f2f5fb; color: #2447d6;
+  background: #1638c0; color: #ffffff;
 }
-.loader-note { order: -1; font-weight: 600; color: #0c1236; }
+.loader-note { order: -1; font-weight: 600; color: #dbe7ff; }
 .loader-num {
   font-family: var(--display); font-weight: 900;
   font-size: clamp(8rem, 30vw, 28rem); line-height: 0.74;
@@ -279,8 +305,10 @@ main { position: relative; z-index: 3; }
 .portrait-arch {
   position: absolute; inset: 31% 0 0 0;
   border-radius: 999px 999px 1.25rem 1.25rem;
-  background: linear-gradient(180deg, #2447d6 0%, #6e94ff 100%);
+  background: linear-gradient(180deg, #ffe066 0%, #ffbf3f 100%);
+  transition: background 0.6s ease;
 }
+:root[data-theme='night'] .portrait-arch { background: linear-gradient(180deg, #2447d6 0%, #6e94ff 100%); }
 .portrait img {
   position: absolute; left: -6%; bottom: 0;
   width: 112%; max-width: none; height: auto;

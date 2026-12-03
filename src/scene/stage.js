@@ -13,7 +13,7 @@ const STORY = {
   fall:    [0.04, 0.05, 0.08, 0.12, 0.2,  0.3,  0.55, 1.0,  0.9,  0.7],
   shed:    [0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.08, 0.35, 0.58, 0.78],
   carpet:  [0.0,  0.0,  0.0,  0.02, 0.05, 0.1,  0.25, 0.55, 0.85, 1.0],
-  night:   [0.0,  0.0,  0.0,  0.06, 0.6,  1.0,  1.0,  1.0,  1.0,  1.0],
+  night:   [0.0,  0.0,  0.0,  0.04, 0.66, 1.0,  1.0,  1.0,  1.0,  1.0],
 };
 
 const CAM = [
@@ -31,28 +31,32 @@ const CAM = [
 
 const HERO_LOOK_MAX = 5.4; // world units left of the trunk
 
-// Colours at day, dusk and night.
+// Colours at four moments: clear day, golden hour, dusk and night. KEYS says
+// where each moment falls on the 0..1 night value.
+const KEYS = [0, 0.3, 0.62, 1];
 const PALETTE = {
-  skyTop: ['#BCD0F5', '#5C74D6', '#040824'],
-  skyHor: ['#F2F5FB', '#C7D3F6', '#16236A'],
-  bark:   ['#161C4A', '#10153C', '#070B22'],
-  rim:    ['#5B7FE8', '#6F8FF0', '#55B0DE'],
-  stamen: ['#FFE9B0', '#FFE9B0', '#E6F27A'],
-  petalA: ['#2F55DC', '#2F56E0', '#345CF0'],
-  petalB: ['#9DBBFF', '#A4BEFF', '#A9C4FF'],
-  core:   ['#1B2F9E', '#1D33A8', '#2038B8'],
-  fallA:  ['#5F86F2', '#6E92F6', '#7C9DFA'],
-  fallB:  ['#B9CEFF', '#C2D4FF', '#D3E1FF'],
-  ground: ['#DDE6F6', '#8FA2DD', '#0A1238'],
+  skyTop: ['#1638C0', '#3A48B8', '#2B2A8C', '#040824'],
+  skyHor: ['#4F8BF0', '#FFB27A', '#D9709C', '#16236A'],
+  bark:   ['#0B1136', '#1B1238', '#110E34', '#070B22'],
+  rim:    ['#A9C8FF', '#FFB877', '#C98BE0', '#55B0DE'],
+  stamen: ['#FFD34D', '#FFD9A0', '#FFE9B0', '#E6F27A'],
+  petalA: ['#FFD3E4', '#FFC2B4', '#8E8CF2', '#345CF0'],
+  petalB: ['#FFFFFF', '#FFF0DE', '#D9D2FF', '#A9C4FF'],
+  core:   ['#F27AA8', '#EE7486', '#5B50D2', '#2038B8'],
+  fallA:  ['#FFE0EC', '#FFD2BC', '#A3A6F8', '#7C9DFA'],
+  fallB:  ['#FFFFFF', '#FFF3E2', '#DCDDFF', '#D3E1FF'],
+  ground: ['#3A72E6', '#D98E78', '#5A4AA8', '#0A1238'],
 };
 
 const hex = (h) => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255];
 const PAL = Object.fromEntries(Object.entries(PALETTE).map(([k, v]) => [k, v.map(hex)]));
 
 function tri(keys, n, out) {
-  const a = n < 0.5 ? keys[0] : keys[1];
-  const b = n < 0.5 ? keys[1] : keys[2];
-  const f = n < 0.5 ? n * 2 : (n - 0.5) * 2;
+  let i = 0;
+  while (i < KEYS.length - 2 && n > KEYS[i + 1]) i++;
+  const f = Math.min(1, Math.max(0, (n - KEYS[i]) / (KEYS[i + 1] - KEYS[i])));
+  const a = keys[i];
+  const b = keys[i + 1];
   out[0] = a[0] + (b[0] - a[0]) * f;
   out[1] = a[1] + (b[1] - a[1]) * f;
   out[2] = a[2] + (b[2] - a[2]) * f;
