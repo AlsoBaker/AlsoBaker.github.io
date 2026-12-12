@@ -13,7 +13,7 @@ const STORY = {
   fall:    [0.04, 0.05, 0.08, 0.12, 0.2,  0.3,  0.55, 1.0,  0.9,  0.7],
   shed:    [0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.08, 0.35, 0.58, 0.78],
   carpet:  [0.0,  0.0,  0.0,  0.02, 0.05, 0.1,  0.25, 0.55, 0.85, 1.0],
-  night:   [0.0,  0.0,  0.0,  0.04, 0.66, 1.0,  1.0,  1.0,  1.0,  1.0],
+  night:   [0.0,  0.0,  0.0,  0.02, 0.4,  1.0,  1.0,  1.0,  1.0,  1.0],
 };
 
 const CAM = [
@@ -357,7 +357,9 @@ export function createStage(canvas, { mobile = false } = {}) {
     petalUniforms.uFlow.value += dt * (1 + gust);
     shared.uWind.value += ((1 + Math.min(speed / 40, 2.5)) - shared.uWind.value) * 0.08;
 
-    const night = sample(STORY.night, t);
+    // The work section (stops 3 to 4) is long, so the sky holds clear through most of it
+    // and only warms near the end. The turn to night then happens over the "After hours" words.
+    const night = sample(STORY.night, t > 3 && t < 4 ? 3 + (t - 3) ** 2 : t);
     state.night = night;
     shared.uGrow.value = state.grow;
     shared.uBloom.value = sample(STORY.bloom, t);
