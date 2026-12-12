@@ -318,7 +318,10 @@ main { position: relative; z-index: 3; }
 .work-head { margin-bottom: 3.2rem; }
 .work-role { margin-top: 1rem; font-weight: 700; font-size: 1.2em; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; }
 .work-role span { font-weight: 500; color: var(--soft); }
+.work-sum { margin-top: 0.7rem; color: var(--soft); max-width: 44ch; }
 .build + .build { margin-top: 3.6rem; }
+.build-note { margin-top: 0.6rem; font-weight: 700; display: flex; flex-wrap: wrap; gap: 0.15rem 1.1rem; }
+.build-note span { font-weight: 500; color: var(--soft); }
 .build h3 { font-size: clamp(1.45rem, 2.1vw, 2.1rem); line-height: 1.12; font-weight: 750; letter-spacing: -0.01em; text-wrap: balance; }
 .build-link { display: inline-block; margin-top: 0.55rem; font-weight: 700; color: var(--accent); text-underline-offset: 0.2em; }
 .build-link.is-note { color: var(--soft); font-weight: 600; }

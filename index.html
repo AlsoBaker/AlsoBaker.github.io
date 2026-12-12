@@ -46,7 +46,7 @@
           "isPartOf": { "@id": "https://alsobaker.github.io/#website" },
           "inLanguage": "en",
           "dateCreated": "2026-11-15",
-          "dateModified": "2026-12-03",
+          "dateModified": "2026-12-12",
           "primaryImageOfPage": "https://alsobaker.github.io/media/og.jpg",
           "mainEntity": { "@id": "https://alsobaker.github.io/#person" }
         },
@@ -63,7 +63,7 @@
           "affiliation": { "@type": "CollegeOrUniversity", "name": "SASTRA Deemed University" },
           "knowsAbout": [
             "Mobile app development", "React Native", "Expo", "AI automation", "n8n", "LLM APIs",
-            "TypeScript", "Python", "Laravel", "Vue 3", "Flask", "FastAPI", "LangGraph", "Retrieval-augmented generation", "TensorFlow", "C", "Docker", "GitHub Actions", "AWS EC2"
+            "TypeScript", "Python", "Laravel", "React", "Vue 3", "Progressive web apps", "Playwright", "Flask", "FastAPI", "LangGraph", "Retrieval-augmented generation", "TensorFlow", "C", "Docker", "GitHub Actions", "AWS EC2"
           ],
           "sameAs": [
             "https://github.com/AlsoBaker",
@@ -107,7 +107,7 @@
               "name": "What have you built before?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "At JIME Developers I built a live online store, yrlacehouse.in, whose owner edits all 17 home-page sections without a developer, and the Android app for a property marketplace. On my own I built an n8n pipeline that cut publishing a video from about 60 minutes to under 3."
+                "text": "At JIME Developers I have worked on six client products, including a live online store, yrlacehouse.in, an Android exam-prep app with six games, and an admin panel and student portal for a robotics institute of about 640 students. On my own I built an n8n pipeline that cut publishing a video from about 60 minutes to under 3."
               }
             },
             {
@@ -115,7 +115,7 @@
               "name": "Which tools and languages do you work with?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "React Native, Expo and TypeScript for mobile apps. Laravel, Vue 3 and Flask on the web. Python, TensorFlow and LLM APIs for machine learning. n8n, AWS EC2, Docker and GitHub Actions for automation and deployment."
+                "text": "React Native, Expo and TypeScript for mobile apps. Laravel, React, Vue 3 and FastAPI on the web. Python, TensorFlow, LangGraph and LLM APIs for machine learning. n8n, Playwright, Docker and GitHub Actions for automation, testing and deployment."
               }
             },
             {
@@ -217,11 +217,11 @@
             </div>
             <div>
               <dt>Working</dt>
-              <dd>Software development engineer at JIME Developers since September 2026. I shipped a live online store there and am building an Android marketplace app.</dd>
+              <dd>Software development engineer at JIME Developers since September 2026. Six client products so far, including a live online store, an Android exam-prep app and an institute management system.</dd>
             </div>
             <div>
               <dt>Building with</dt>
-              <dd>C and Python for systems and machine learning, Laravel and Vue on the web, and React Native on mobile.</dd>
+              <dd>Laravel, React and Vue on the web, React Native on mobile, and Python for machine learning.</dd>
             </div>
           </dl>
         </div>
@@ -232,34 +232,124 @@
           <header class="work-head">
             <h2 class="display" data-rise>JIME Developers</h2>
             <p class="work-role">Software development engineer<span>September 2026 to now</span></p>
+            <p class="work-sum">Six client products so far: two online stores, three apps and a business website.</p>
           </header>
 
           <article class="build">
-            <h3>YR Lace House, a live store for a tailoring business</h3>
+            <h3>YR Lace House, a live store for an embroidery and stitching business</h3>
+            <p class="build-note">Lead developer<span>Bagisto on Laravel, Vue 3, Tailwind</span></p>
             <a class="build-link" href="https://yrlacehouse.in" target="_blank" rel="noopener">Visit yrlacehouse.in</a>
             <ul class="rows">
               <li>
-                <strong>Owner-editable home page</strong>
-                <p>Built the storefront on Bagisto and Vue 3 with its first admin API, so the owner can update all 17 home-page sections without a developer.</p>
+                <strong>Checkout without signing in</strong>
+                <p>An account is created automatically and a set-password link is emailed. Signed links let a customer claim the orders they placed earlier as a guest.</p>
               </li>
               <li>
                 <strong>Quote-only products</strong>
-                <p>Price-on-request items show a WhatsApp enquiry in place of the price and are removed from the cart before checkout. No more accidental orders.</p>
+                <p>Prices are hidden across the catalogue and the API, with a WhatsApp enquiry in their place and a rate-limited quote API.</p>
+              </li>
+              <li>
+                <strong>Cancellation requests</strong>
+                <p>The admin approves or declines each request inside a row-locked transaction, and every email is tracked and can be sent again.</p>
+              </li>
+              <li>
+                <strong>A look from the owner's swatches</strong>
+                <p>A design system built from the owner's colour swatches, with 17 home section types and a bottom navigation bar for phones.</p>
+              </li>
+            </ul>
+          </article>
+
+          <article class="build">
+            <h3>An exam-prep app for Android, with six literature games</h3>
+            <p class="build-note">Lead developer, 559 of 575 commits<span>Expo, React Native, TypeScript</span></p>
+            <ul class="rows">
+              <li>
+                <strong>The exam engine</strong>
+                <p>Timed papers for UGC NET and SET English with answer review, autosave on every change and automatic submission of paused tests.</p>
+              </li>
+              <li>
+                <strong>Six games</strong>
+                <p>Each game's rules live in a pure TypeScript engine, separate from the screens, on a shared kit for countdowns, pause and resume, and walkthroughs.</p>
+              </li>
+              <li>
+                <strong>Accessible and tested</strong>
+                <p>Screen-reader labels and announcements, a reduced-motion alternative for every animation, and 4,643 test cases across 352 files.</p>
+              </li>
+            </ul>
+          </article>
+
+          <article class="build">
+            <h3>An admin panel and student portal for a robotics institute</h3>
+            <p class="build-note">Solo build<span>Laravel, Inertia, React, TypeScript, MySQL</span></p>
+            <ul class="rows">
+              <li>
+                <strong>Two installable apps, one codebase</strong>
+                <p>55 screens, 145 routes and 20 data models for about 640 students, covering enquiries, admissions, attendance, fees, courses, staff, notices, certificates and reports.</p>
+              </li>
+              <li>
+                <strong>QR attendance</strong>
+                <p>Check-in by camera or USB scanner. Absentees are marked when the session is finished, and retired ID cards are rejected.</p>
+              </li>
+              <li>
+                <strong>Fee collection</strong>
+                <p>Printable A5 receipts with the amount written in Indian words, dues tracking and WhatsApp reminder links.</p>
+              </li>
+              <li>
+                <strong>Roles and tests</strong>
+                <p>Five roles over 11 modules, enforced by one policy per model on the server. 148 PHP tests, 29 component tests and about 78 Playwright end-to-end tests run in GitHub Actions.</p>
+              </li>
+            </ul>
+          </article>
+
+          <article class="build">
+            <h3>A store for 3D-printed products, with an app for its manager</h3>
+            <p class="build-note">Lead developer<span>Bagisto on Laravel, Vue 3, Expo</span></p>
+            <ul class="rows">
+              <li>
+                <strong>3D-print requests</strong>
+                <p>Chunked uploads, a PHP reader for six 3D file formats that converts them to STL, and preview images rendered on the server.</p>
+              </li>
+              <li>
+                <strong>Stock per colour</strong>
+                <p>Reserved when an order is placed and released when it is cancelled, with alerts to the owner by email, Telegram and WhatsApp.</p>
+              </li>
+              <li>
+                <strong>The manager app</strong>
+                <p>An Expo app for products, stock, photos and orders, with push alerts for new orders, on a versioned 24-route REST API with expiring tokens.</p>
               </li>
             </ul>
           </article>
 
           <article class="build">
             <h3>A property marketplace for Tamil Nadu, on Android</h3>
-            <span class="build-link is-note">Pre-launch</span>
+            <p class="build-note">Mobile developer on a team<span>Expo, React Native, TypeScript, Laravel</span></p>
             <ul class="rows">
               <li>
-                <strong>The React Native app</strong>
-                <p>OTP sign-in, a 7-step listing form with auto-saved drafts, and district and taluk lookup covering about 2,000 PIN codes.</p>
+                <strong>App setup and sign-in</strong>
+                <p>Created the Expo app and its build setup, and built phone and OTP sign-in.</p>
               </li>
               <li>
                 <strong>Release builds on GitHub Actions</strong>
-                <p>Moved Android release builds off a limited cloud build quota, with over-the-air updates and a signing-key check before each release.</p>
+                <p>Android builds that don't use a limited cloud build quota, with over-the-air updates tied to the native build fingerprint.</p>
+              </li>
+              <li>
+                <strong>Listings and search</strong>
+                <p>Location entry by PIN code, search across nearby PIN codes, a guard against duplicate listings and a listing template for each property type.</p>
+              </li>
+            </ul>
+          </article>
+
+          <article class="build">
+            <h3>A website selling robotics and STEM labs to schools and colleges</h3>
+            <p class="build-note">Solo build<span>Laravel, Blade, Tailwind, Alpine.js</span></p>
+            <ul class="rows">
+              <li>
+                <strong>Content admin</strong>
+                <p>A 61-route admin for solutions, hero slides, testimonials, FAQs, blog and news, with scheduled publishing and an enquiry inbox.</p>
+              </li>
+              <li>
+                <strong>Enquiry pipeline</strong>
+                <p>Each enquiry is saved and emailed to the client and the sender, behind honeypot and timing spam checks and a limit of 5 an hour per IP address.</p>
               </li>
             </ul>
           </article>
@@ -390,15 +480,15 @@
       <section class="skills" id="skills" data-stop="8">
         <div class="marquee" aria-hidden="true">
           <div class="marquee-row" data-dir="-1">C  C++  Python  TypeScript  Laravel  Flask  React Native  Vue  TensorFlow  ROS 2  Docker  epoll  </div>
-          <div class="marquee-row is-pale" data-dir="1">GitHub Actions  AWS EC2  LangGraph  FastAPI  BigQuery  pgvector  OpenCV  MySQL  Expo  n8n  Keras  Vercel  </div>
+          <div class="marquee-row is-pale" data-dir="1">GitHub Actions  Playwright  LangGraph  FastAPI  BigQuery  pgvector  Inertia  MySQL  Expo  n8n  Keras  Vercel  </div>
         </div>
         <div class="skills-grid pane">
           <h2 class="sr-only">Skills</h2>
           <div><h3>Languages</h3><p>Python, TypeScript, JavaScript, PHP, SQL, C, C++, HTML, CSS</p></div>
-          <div><h3>Backend and systems</h3><p>Laravel, Bagisto, Flask, FastAPI, REST APIs, MySQL, PostgreSQL, pgvector, BigQuery, Linux, epoll, POSIX threads, TCP sockets</p></div>
-          <div><h3>Mobile and frontend</h3><p>React Native, Expo, React, Vue 3, Tailwind CSS</p></div>
+          <div><h3>Backend and systems</h3><p>Laravel, Bagisto, Inertia, FastAPI, Flask, REST APIs, OpenAPI, MySQL, PostgreSQL, pgvector, BigQuery, Linux, epoll, POSIX threads</p></div>
+          <div><h3>Mobile and frontend</h3><p>React Native, Expo, React, Vue 3, Tailwind CSS, PWAs, Alpine.js</p></div>
           <div><h3>ML and robotics</h3><p>TensorFlow, Keras, scikit-learn, OpenCV, NumPy, Grad-CAM, LLM APIs, LangGraph, RAG, ROS 2</p></div>
-          <div><h3>Tools and deployment</h3><p>Git, GitHub Actions, Docker, AWS EC2, Vercel, Hugging Face Spaces, n8n, ThreadSanitizer, AddressSanitizer</p></div>
+          <div><h3>Testing and deployment</h3><p>Playwright, end-to-end testing, GitHub Actions, Docker, Git, AWS EC2, Vercel, Hugging Face Spaces, n8n, ThreadSanitizer, AddressSanitizer</p></div>
           <div><h3>Foundations</h3><p>Data structures, algorithms, OOP, path planning, transfer learning, concurrency, CI/CD, networking</p></div>
         </div>
       </section>
@@ -411,7 +501,7 @@
           <div class="offers">
             <article>
               <h3>Mobile apps</h3>
-              <p>Android and cross-platform apps in React Native and Expo, from sign-in to release builds. At JIME Developers I built the Android app for a Tamil Nadu property marketplace, with OTP sign-in, a 7-step listing form with auto-saved drafts and over-the-air updates.</p>
+              <p>Android and cross-platform apps in React Native and Expo, from sign-in to release builds. At JIME Developers I led an Android exam-prep app with timed mock tests and six games, and set up the app, OTP sign-in and over-the-air updates for a Tamil Nadu property marketplace.</p>
             </article>
             <article>
               <h3>AI automations</h3>
@@ -427,11 +517,11 @@
             </details>
             <details>
               <summary>What have you built before?</summary>
-              <p>At JIME Developers I built a live online store, yrlacehouse.in, whose owner edits all 17 home-page sections without a developer, and the Android app for a property marketplace. On my own I built an n8n pipeline that cut publishing a video from about 60 minutes to under 3.</p>
+              <p>At JIME Developers I have worked on six client products, including a live online store, yrlacehouse.in, an Android exam-prep app with six games, and an admin panel and student portal for a robotics institute of about 640 students. On my own I built an n8n pipeline that cut publishing a video from about 60 minutes to under 3.</p>
             </details>
             <details>
               <summary>Which tools and languages do you work with?</summary>
-              <p>React Native, Expo and TypeScript for mobile apps. Laravel, Vue 3 and Flask on the web. Python, TensorFlow and LLM APIs for machine learning. n8n, AWS EC2, Docker and GitHub Actions for automation and deployment.</p>
+              <p>React Native, Expo and TypeScript for mobile apps. Laravel, React, Vue 3 and FastAPI on the web. Python, TensorFlow, LangGraph and LLM APIs for machine learning. n8n, Playwright, Docker and GitHub Actions for automation, testing and deployment.</p>
             </details>
             <details>
               <summary>How do I start a project with you?</summary>

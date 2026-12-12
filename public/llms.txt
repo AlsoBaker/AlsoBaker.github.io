@@ -10,8 +10,14 @@
 
 ## Work at JIME Developers (September 2026 to present)
 
-- YR Lace House (https://yrlacehouse.in): a live online store for a tailoring business. Built the storefront on Bagisto and Vue 3 with its first admin API, so the owner can update all 17 home-page sections without a developer. Quote-only products show a WhatsApp enquiry in place of the price and are removed from the cart before checkout.
-- A pre-launch Android property marketplace for Tamil Nadu, in React Native: OTP sign-in, a 7-step listing form with auto-saved drafts, district and taluk lookup covering about 2,000 PIN codes, release builds on GitHub Actions with over-the-air updates and a signing-key check.
+Six client products so far.
+
+- YR Lace House (https://yrlacehouse.in): a live online store for an aari embroidery and blouse stitching business. Lead developer. Bagisto on Laravel, Vue 3, Tailwind. Checkout without signing in, with automatic account creation, emailed set-password links and signed links to claim earlier guest orders. Quote-only products with prices hidden across the catalogue and API and a WhatsApp enquiry in their place. A cancellation-request workflow with admin approval and row-locked transactions. A design system from the owner's colour swatches with 17 home section types.
+- An Android exam-prep app for UGC NET and SET English with six literature games. Lead developer (559 of 575 commits). Expo, React Native, TypeScript. Timed papers with answer review, autosave on every change and automatic submission of paused tests. Game rules in pure TypeScript engines separate from the UI. Screen-reader support and a reduced-motion alternative for every animation. 4,643 test cases across 352 files.
+- An admin panel and student portal for a robotics institute of about 640 students, built solo as two installable PWAs from one codebase. Laravel, Inertia, React, TypeScript, MySQL. 55 screens, 145 routes and 20 data models. QR attendance by camera or USB scanner, fee collection with printable receipts and dues tracking, and five roles over 11 modules enforced by one server-side policy per model. 148 PHP tests, 29 component tests and about 78 Playwright end-to-end tests in GitHub Actions.
+- An online store for 3D-printed products with a store-manager mobile app. Lead developer. Bagisto on Laravel, Vue 3, Expo. A 3D-print request flow with chunked uploads, a PHP reader for six 3D file formats that converts to STL, and server-rendered previews. Per-colour stock reserved on order and released on cancellation. A versioned 24-route REST API with expiring tokens, used by the manager app.
+- An Android property marketplace for Tamil Nadu. Mobile developer on a team. Expo, React Native, TypeScript, Laravel. Created the Expo app and its build setup, built phone and OTP sign-in, moved Android builds to GitHub Actions with over-the-air updates tied to the native build fingerprint, and built PIN-code location entry and search.
+- A B2B website selling STEM and robotics labs to schools and colleges, built solo. Laravel, Blade, Tailwind, Alpine.js. A 61-route content admin with scheduled publishing, and an enquiry pipeline with spam checks and rate limiting.
 
 ## Projects
 
@@ -30,10 +36,10 @@
 ## Skills
 
 - Languages: Python, TypeScript, JavaScript, PHP, SQL, C, C++, HTML, CSS
-- Mobile and frontend: React Native, Expo, React, Vue 3, Tailwind CSS
-- Backend and systems: Laravel, Bagisto, Flask, FastAPI, REST APIs, MySQL, PostgreSQL, pgvector, BigQuery, Linux, epoll, POSIX threads
+- Mobile and frontend: React Native, Expo, React, Vue 3, Tailwind CSS, PWAs, Alpine.js
+- Backend and systems: Laravel, Bagisto, Inertia, Flask, FastAPI, REST APIs, OpenAPI, MySQL, PostgreSQL, pgvector, BigQuery, Linux, epoll, POSIX threads
 - ML and robotics: TensorFlow, Keras, scikit-learn, OpenCV, NumPy, Grad-CAM, LLM APIs, LangGraph, RAG, ROS 2
-- Tools and deployment: Git, GitHub Actions, Docker, AWS EC2, Vercel, Hugging Face Spaces, n8n
+- Testing and deployment: Playwright, Git, GitHub Actions, Docker, AWS EC2, Vercel, Hugging Face Spaces, n8n
 
 ## Contact
 
