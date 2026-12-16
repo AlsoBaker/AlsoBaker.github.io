@@ -37,7 +37,7 @@ Six client products so far.
 
 - Languages: Python, TypeScript, JavaScript, PHP, SQL, C, C++, HTML, CSS
 - Mobile and frontend: React Native, Expo, React, Vue 3, Tailwind CSS, PWAs, Alpine.js
-- Backend and systems: Laravel, Bagisto, Inertia, Flask, FastAPI, REST APIs, OpenAPI, MySQL, PostgreSQL, pgvector, BigQuery, Linux, epoll, POSIX threads
+- Backend and systems: Laravel, Bagisto, Flask, FastAPI, REST APIs, MySQL, PostgreSQL, pgvector, BigQuery, Linux, epoll, POSIX threads
 - ML and robotics: TensorFlow, Keras, scikit-learn, OpenCV, NumPy, Grad-CAM, LLM APIs, LangGraph, RAG, ROS 2
 - Testing and deployment: Playwright, Git, GitHub Actions, Docker, AWS EC2, Vercel, Hugging Face Spaces, n8n
 
